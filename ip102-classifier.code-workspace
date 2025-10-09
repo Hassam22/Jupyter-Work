@@ -1,0 +1,175 @@
+{
+	"folders": [
+		{
+			"path": ".",
+			"name": "IP102 Pest Classification"
+		}
+	],
+	"settings": {
+		"python.defaultInterpreterPath": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+		"python.terminal.activateEnvironment": true,
+		
+		// Linting
+		"python.linting.enabled": true,
+		"python.linting.pylintEnabled": false,
+		"python.linting.flake8Enabled": true,
+		"python.linting.flake8Args": [
+			"--max-line-length=120",
+			"--ignore=E203,W503"
+		],
+		
+		// Formatting
+		"python.formatting.provider": "black",
+		"python.formatting.blackArgs": [
+			"--line-length=120"
+		],
+		"editor.formatOnSave": true,
+		
+		// Editor
+		"editor.rulers": [120],
+		"editor.tabSize": 4,
+		"editor.insertSpaces": true,
+		"files.autoSave": "afterDelay",
+		"files.autoSaveDelay": 1000,
+		"files.trimTrailingWhitespace": true,
+		"files.insertFinalNewline": true,
+		
+		// Terminal
+		"terminal.integrated.env.windows": {
+			"PYTHONPATH": "${workspaceFolder}"
+		},
+		"terminal.integrated.defaultProfile.windows": "Command Prompt",
+		
+		// File Associations
+		"files.associations": {
+			"*.py": "python",
+			"*.pth": "pytorch",
+			"*.ipynb": "jupyter-notebook"
+		},
+		
+		// Exclusions
+		"files.exclude": {
+			"**/__pycache__": true,
+			"**/*.pyc": true,
+			"**/.pytest_cache": true,
+			"**/venv": false,
+			"**/.vscode": false
+		},
+		
+		// Search Exclusions
+		"search.exclude": {
+			"**/venv": true,
+			"**/__pycache__": true,
+			"**/logs": true
+		},
+		
+		// IntelliSense
+		"python.analysis.typeCheckingMode": "basic",
+		"python.analysis.autoImportCompletions": true,
+		"python.analysis.completeFunctionParens": true,
+		
+		// Jupyter (if installed)
+		"jupyter.askForKernelRestart": false,
+		"jupyter.interactiveWindowMode": "perFile"
+	},
+	"extensions": {
+		"recommendations": [
+			"ms-python.python",
+			"ms-python.vscode-pylance",
+			"ms-toolsai.jupyter",
+			"visualstudioexptteam.vscodeintellicode",
+			"KevinRose.vsc-python-indent",
+			"donjayamanne.python-environment-manager"
+		]
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "🔍 Verify Setup",
+				"type": "python",
+				"request": "launch",
+				"program": "${workspaceFolder}/test_setup.py",
+				"console": "integratedTerminal",
+				"justMyCode": true
+			},
+			{
+				"name": "🚀 Train Model",
+				"type": "python",
+				"request": "launch",
+				"program": "${workspaceFolder}/train.py",
+				"console": "integratedTerminal",
+				"justMyCode": true
+			},
+			{
+				"name": "📊 Evaluate Model",
+				"type": "python",
+				"request": "launch",
+				"program": "${workspaceFolder}/evaluate.py",
+				"console": "integratedTerminal",
+				"justMyCode": true
+			},
+			{
+				"name": "🎯 Full Pipeline",
+				"type": "python",
+				"request": "launch",
+				"program": "${workspaceFolder}/run.py",
+				"args": ["--full"],
+				"console": "integratedTerminal",
+				"justMyCode": true
+			},
+			{
+				"name": "⚙️ Show Config",
+				"type": "python",
+				"request": "launch",
+				"program": "${workspaceFolder}/config.py",
+				"console": "integratedTerminal",
+				"justMyCode": true
+			},
+			{
+				"name": "▶️ Run Script (Interactive)",
+				"type": "python",
+				"request": "launch",
+				"program": "${workspaceFolder}/run.py",
+				"console": "integratedTerminal",
+				"justMyCode": true
+			}
+		]
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "Install Dependencies",
+				"type": "shell",
+				"command": "pip install -r requirements.txt",
+				"group": {
+					"kind": "build",
+					"isDefault": false
+				}
+			},
+			{
+				"label": "Run Setup Verification",
+				"type": "shell",
+				"command": "python test_setup.py",
+				"group": {
+					"kind": "test",
+					"isDefault": true
+				}
+			},
+			{
+				"label": "Start TensorBoard",
+				"type": "shell",
+				"command": "tensorboard --logdir=D:\\Thesis-I\\Dataset\\logs",
+				"isBackground": true,
+				"problemMatcher": []
+			},
+			{
+				"label": "Clean Cache",
+				"type": "shell",
+				"command": "python -c \"import torch; torch.cuda.empty_cache(); print('CUDA cache cleared')\"",
+				"group": "none"
+			}
+		]
+	}
+}
